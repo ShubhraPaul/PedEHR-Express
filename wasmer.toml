@@ -1,0 +1,22 @@
+name = "pediatric-ehr-express"
+version = "2.0.0"
+description = "Pediatric EHR & Clinical Research Suite (Express.js + MySQL + Web Installer + Aloha Editor)"
+
+[dependencies]
+"wasmer/edgejs-quickjs" = "^0.0.1"
+
+[[fs]]
+name = "data"
+mount = "/data"
+
+[command]
+runner = "https://webc.org/runner/wasi"
+module = "wasmer/edgejs-quickjs:edge"
+entrypoint = "server.js"
+
+[environment]
+NODE_ENV = "production"
+PORT = "3000"
+HOST = "0.0.0.0"
+PEDEHR_STORAGE_DIR = "/data"
+COOKIE_SECURE = "true"
