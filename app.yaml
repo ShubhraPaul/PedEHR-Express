@@ -1,0 +1,13 @@
+রোগীর percentile ও z-score সংখ্যায় দেখানো যায়, বা ডকুমেন্টে growth chart ছবি হিসেবে বসানো যায়। কোনটা আগে চাও?kind: wasmer.io/App.v0
+name: pediatric-ehr-express
+package: .
+# Note: Replace with your external MySQL credentials or leave INSTALL_LOCKED=false to use /install
+env:
+  NODE_ENV: production
+  PORT: "3000"
+  HOST: "0.0.0.0"
+  PEDEHR_STORAGE_DIR: /data
+  COOKIE_SECURE: "true"
+  INSTALL_LOCKED: "false"
+scaling:
+  mode: single_concurrency
